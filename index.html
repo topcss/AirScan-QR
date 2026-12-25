@@ -37,6 +37,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh; /* 浏览器支持 dvh 时覆盖上面一行，以适配移动端动态视口，避免底部被浏览器工具栏遮挡 */
       overflow: hidden;
     }
 
@@ -569,7 +570,8 @@
 
     /* ---------------- 底部 ---------------- */
     footer {
-      padding: 4px 22px 12px;
+      /* 配合 viewport-fit=cover，避开全面屏底部手势条 */
+      padding: 4px 22px calc(12px + env(safe-area-inset-bottom, 0px));
       font: 12px/1 var(--mono);
       color: var(--mut);
       text-align: right;
